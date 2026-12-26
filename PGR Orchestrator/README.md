@@ -23,6 +23,12 @@
 
 ---
 
+## Tecnologias
+
+`Python 3` · `Selenium (WebDriver / Edge)` · `xlwings (Excel COM)` · `pywin32` · `Tkinter` · `tkcalendar`
+
+---
+
 ## Pré-requisitos
 
 - **Windows** com **Python 3** e `pip`.

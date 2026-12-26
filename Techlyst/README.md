@@ -23,6 +23,12 @@
 
 ---
 
+## Tecnologias
+
+`Python 3` · `SAP GUI Scripting` · `pywin32 (Windows COM)` · `pandas` · `openpyxl` · `Tkinter`
+
+---
+
 ## Pré-requisitos
 
 - **Windows** com **Python 3** e `pip`.

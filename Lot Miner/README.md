@@ -8,9 +8,21 @@
 
 ## Visão Geral
 
-- **Desafio:** Consultas manuais repetitivas de lotes em relatórios SSRS tornavam a conferência e a investigação de divergências lentas e sujeitas a erro.
-- **Solução:** Aplicação em Python que paraleliza consultas a relatórios SSRS via **Selenium/Edge**, oferece complemento opcional de estoque via SAP (`MB52`) e exporta relatórios consolidados em Excel.
-- **Resultado observado:** **`~10–15 segundos → ~2 segundos por lote`**, reduzindo rotinas de até **`~1 hora` para `menos de 10 minutos`** conforme volume e condições de uso.
+- **Problema:** Consultas manuais repetitivas de lotes em relatórios SSRS tornavam a conferência e a investigação de divergências lentas e sujeitas a erro.
+- **Solução:** Aplicação desktop em Python que paraleliza consultas a relatórios SSRS via **Selenium/Edge**, oferece complemento opcional de estoque via SAP (`MB52`) e exporta relatórios consolidados em Excel.
+
+---
+
+## Resultados Observados *(Métricas Separadas)*
+
+Para evitar ambiguidade entre ganho unitário e tempo total de lote, os resultados históricos aproximados observados no processo original são apresentados separadamente:
+
+| Dimensão | Referência Manual | Com Lot Miner | Observação |
+| :--- | :--- | :--- | :--- |
+| **Tempo médio por lote** | `~10–15 segundos / lote` | `~2 segundos / lote` | Medição aproximada por consulta individual em execução paralela |
+| **Tempo total de execução** | `~1 hora` *(rotina de alto volume)* | `< 10 minutos` | Depende diretamente da quantidade total de lotes na fila |
+| **Variação conforme volume** | Crescimento linear alto | Escala proporcional ao total de lotes | Filas pequenas encerram em poucos segundos; lotes extensos variam conforme resposta do SSRS |
+| **Impacto da paralelização** | 1 consulta por vez | Múltiplas instâncias/abas Edge simultâneas | A redução de tempo depende do grau de paralelismo configurado e da capacidade do servidor SSRS |
 
 ---
 
@@ -20,6 +32,12 @@
 2. Abre múltiplas instâncias/abas em paralelo no **Microsoft Edge** via Selenium para consultar e extrair tabelas do servidor SSRS.
 3. Opcionalmente, consulta estoque na transação **SAP MB52** via SAP GUI Scripting.
 4. Trata os dados com `pandas` e exporta planilhas formatadas com alertas via `openpyxl` / `xlwings`.
+
+---
+
+## Tecnologias
+
+`Python 3` · `Selenium (WebDriver / Edge)` · `SAP GUI Scripting (opcional)` · `pandas` · `openpyxl` · `xlwings` · `pywin32` · `Tkinter`
 
 ---
 
@@ -52,7 +70,7 @@ python lot_miner.py
 
 ---
 
-## Arquivos do Módulo
+## Estrutura dos Arquivos
 
 - [`lot_miner.py`](./lot_miner.py) — aplicação principal.
 - [`requirements.txt`](./requirements.txt) — dependências Python.
@@ -64,4 +82,4 @@ python lot_miner.py
 
 - Versão pública adaptada para portfólio: URLs internas, credenciais e dados corporativos foram omitidos ou substituídos.
 - Requer acesso ao servidor SSRS (e SAP GUI, se a etapa opcional for ativada); não constitui demonstração independente.
-- Métricas de desempenho são históricas e aproximadas, variando conforme número de lotes e latência de rede.
+- Métricas de desempenho são históricas e aproximadas, variando conforme número de lotes, grau de paralelismo e latência de rede.
