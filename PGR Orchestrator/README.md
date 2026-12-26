@@ -1,69 +1,67 @@
-# PGR Orchestrator
+<p align="center">
+  <img src="../assets/mod-pgr-orchestrator.svg" alt="PGR Orchestrator — Fluxo de lançamento automatizado de indicadores em portal web" width="100%" />
+</p>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white) ![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white) ![Tkinter](https://img.shields.io/badge/Tkinter-795548?style=flat-square&logo=python&logoColor=white)
+[← Voltar à suíte FLOW](../README.md)
 
-> Lançamento automatizado de indicadores operacionais em portal web.
+---
 
-[← Voltar ao portfólio Flow](../README.md)
+## Visão Geral
 
-## 📌 Visão geral
+- **Desafio:** Indicadores operacionais já calculados em planilhas precisavam ser lançados manualmente e de forma repetitiva em um portal web corporativo.
+- **Solução:** Aplicação desktop em Python (`Tkinter` + `tkcalendar`) que lê os indicadores diretamente do Excel via `xlwings`/COM e automatiza o lançamento paralelo no portal web usando **Selenium WebDriver + Microsoft Edge**.
+- **Resultado observado:** **`~2min30 → ~15 segundos por execução`** *(redução aproximada de 90% no cenário original)*.
 
-**Desafio.** Indicadores já calculados em planilhas exigiam lançamentos repetitivos em um portal corporativo.
+---
 
-**Solução.** Lançamento automatizado de indicadores operacionais em portal web.
+## Como Funciona
 
-**Resultado observado.** **~2min30 → ~15 segundos por execução** (redução aproximada de 90% no cenário original).
+1. Lê os valores da planilha-base diretamente pelo Excel desktop via `xlwings` / Windows COM.
+2. Valida o período e as categorias de indicadores selecionadas na interface.
+3. Executa o lançamento automatizado em paralelo no portal web com **Selenium / Microsoft Edge**.
+4. Exibe barras de progresso e estimativa de tempo até a conferência final.
 
-## ⚙️ Como funciona
+---
 
-- Leitura das informações da planilha via **xlwings / Excel COM**.
-- Automação do portal com **Selenium WebDriver e Microsoft Edge**.
-- Execução paralela de fluxos de indicadores, com acompanhamento de progresso e estimativa de tempo.
-- Interface gráfica para configurar arquivo, período e categorias.
+## Pré-requisitos
 
-```text
-Entradas → Extração e validação → Processamento → Excel/relatório → Conferência
-```
+- **Windows** com **Python 3** e `pip`.
+- **Microsoft Excel desktop** e planilha-base no layout esperado.
+- **Microsoft Edge** e WebDriver compatível (gerenciado automaticamente por versões recentes do Selenium).
+- Acesso autorizado ao portal web de destino (`portal.example.com` no código é demonstrativo).
+- **Dependências Python** ([`requirements.txt`](./requirements.txt)): `selenium>=4.0`, `xlwings>=0.27`, `pywin32>=300`, `tkcalendar>=1.6`.
 
-## 🧩 Pré-requisitos
+---
 
-- **Windows** com Python 3 e `pip`.
-- **Microsoft Excel desktop** instalado e acesso à planilha no formato esperado.
-- **Microsoft Edge** e WebDriver compatível (o Selenium recente pode gerenciá-lo automaticamente, conforme o ambiente).
-- Acesso autorizado ao **portal web de destino**; a URL pública no código é demonstrativa (`portal.example.com`).
-- Autenticação corporativa e estrutura de indicadores compatíveis com o cenário original.
+## Instalação e Execução
 
-**Observação:** a versão pública foi adaptada para fins de portfólio. Ela **não é uma aplicação de demonstração independente dos sistemas corporativos**. Requer configurações próprias e não foi validada aqui em ambiente SAP/SSRS real.
-
-## 🚀 Instalação
-
-Dentro da pasta deste módulo, em um terminal do Windows:
+No terminal do Windows, dentro da pasta `PGR Orchestrator`:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\activate
 python -m pip install -r requirements.txt
+python pgr_orchestrator.py
 ```
 
-> O módulo **Tkinter** costuma acompanhar a instalação padrão do Python para Windows. Os componentes externos (SAP GUI, Excel e Edge, quando aplicáveis) são instalados separadamente e não pelo `pip`.
+### Fluxo de Uso
+1. Selecione a planilha-base e defina o período.
+2. Escolha as categorias de indicadores a processar.
+3. Inicie o lançamento e acompanhe as barras de progresso.
+4. Confira os valores registrados no portal web.
 
-## ▶️ Execução
+---
 
-```powershell
-python "pgr_orchestrator.py"
-```
+## Arquivos do Módulo
 
-- Selecione a planilha-base e informe o período.
-- Defina os indicadores/categorias que deseja processar.
-- Inicie o processamento e acompanhe as barras de progresso.
-- Confira os lançamentos no sistema de destino.
+- [`pgr_orchestrator.py`](./pgr_orchestrator.py) — aplicação principal.
+- [`requirements.txt`](./requirements.txt) — dependências Python.
+- [`LICENSE`](./LICENSE) — licença do módulo.
 
-## 🧰 Tecnologias e código
+---
 
-O ponto de entrada está em [`pgr_orchestrator.py`](./pgr_orchestrator.py); as dependências Python declaradas estão em [`requirements.txt`](./requirements.txt).
+## Contexto e Limitações
 
-## 🔒 Contexto e limitações
-
-Projeto originado de uma necessidade operacional real durante minha atuação na Suzano (2025–2026). Valores, conexões, endereços e dados específicos foram substituídos ou omitidos na publicação. **A anonimização não substitui avaliação de direitos de uso, confidencialidade ou autorização da organização.**
-
-Resultados de desempenho são históricos e aproximados; podem variar conforme volumes, rede, permissões e condições do ambiente. Este README descreve o fluxo, mas não constitui garantia de execução em infraestrutura não configurada.
+- Versão pública adaptada para portfólio: URLs do portal, credenciais e dados corporativos foram omitidos ou substituídos.
+- Requer acesso autorizado ao portal web corporativo e planilha compatível; não funciona fora desse ambiente.
+- Os tempos informados são históricos e aproximados, variando conforme quantidade de indicadores e resposta do portal.

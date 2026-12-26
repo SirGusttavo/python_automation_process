@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 148" width="880" height="148" role="img" aria-label="Lot Miner — Fluxo animado do módulo FLOW">
+  <rect width="880" height="148" rx="12" fill="#0E1317" stroke="#263138" stroke-width="1.5"/>
+  <rect width="5" height="148" rx="2.5" fill="#F59E0B"/>
+  <circle cx="32" cy="26" r="3.5" fill="#F59E0B">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="44" y="30" fill="#F59E0B" font-family="Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">FLOW MODULE · INDUSTRIAL AUTOMATION</text>
+  <text x="28" y="60" fill="#F8FAFC" font-family="'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800">Lot Miner</text>
+  <text x="28" y="80" fill="#9CA3AF" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Extração paralela de lotes via SSRS com complemento opcional SAP MB52</text>
+  <rect x="652" y="24" width="204" height="34" rx="7" fill="#151D23" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="754" y="45" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="12" font-weight="700">~10–15s → ~2s / lote</text>
+  <rect x="28" y="96" width="144" height="32" rx="6" fill="#151D23" stroke="#2D3B45" stroke-width="1.2"/><text x="100" y="116" text-anchor="middle" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11" font-weight="400">Lista de Lotes</text><line x1="172" y1="112" x2="196" y2="112" stroke="#F59E0B" stroke-width="1.5" opacity="0.65"/><rect x="196" y="96" width="144" height="32" rx="6" fill="#151D23" stroke="#2D3B45" stroke-width="1.2"/><text x="268" y="116" text-anchor="middle" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11" font-weight="400">Selenium / Edge</text><line x1="340" y1="112" x2="364" y2="112" stroke="#F59E0B" stroke-width="1.5" opacity="0.65"/><rect x="364" y="96" width="144" height="32" rx="6" fill="#151D23" stroke="#F59E0B" stroke-width="1.2"/><text x="436" y="116" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="11" font-weight="700">Consulta SSRS</text><line x1="508" y1="112" x2="532" y2="112" stroke="#F59E0B" stroke-width="1.5" opacity="0.65"/><rect x="532" y="96" width="144" height="32" rx="6" fill="#151D23" stroke="#2D3B45" stroke-width="1.2"/><text x="604" y="116" text-anchor="middle" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11" font-weight="400">MB52 (Opcional)</text><line x1="676" y1="112" x2="700" y2="112" stroke="#F59E0B" stroke-width="1.5" opacity="0.65"/><rect x="700" y="96" width="144" height="32" rx="6" fill="#151D23" stroke="#2D3B45" stroke-width="1.2"/><text x="772" y="116" text-anchor="middle" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11" font-weight="400">Excel + Alertas</text>
+  <circle r="3.6" fill="#F59E0B">
+    <animateMotion dur="3.4s" repeatCount="indefinite" path="M 100 112 L 772 112"/>
+  </circle>
+</svg>

@@ -1,71 +1,67 @@
-# Lot Miner
+<p align="center">
+  <img src="../assets/mod-lot-miner.svg" alt="Lot Miner — Fluxo de extração paralela SSRS e complemento SAP MB52" width="100%" />
+</p>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
+[← Voltar à suíte FLOW](../README.md)
 
-> Extração de relatórios SSRS e consolidação de dados de lotes em Excel.
+---
 
-[← Voltar ao portfólio Flow](../README.md)
+## Visão Geral
 
-## 📌 Visão geral
+- **Desafio:** Consultas manuais repetitivas de lotes em relatórios SSRS tornavam a conferência e a investigação de divergências lentas e sujeitas a erro.
+- **Solução:** Aplicação em Python que paraleliza consultas a relatórios SSRS via **Selenium/Edge**, oferece complemento opcional de estoque via SAP (`MB52`) e exporta relatórios consolidados em Excel.
+- **Resultado observado:** **`~10–15 segundos → ~2 segundos por lote`**, reduzindo rotinas de até **`~1 hora` para `menos de 10 minutos`** conforme volume e condições de uso.
 
-**Desafio.** Consultas manuais repetidas a relatórios de lotes tornavam a conferência e a investigação de divergências demoradas.
+---
 
-**Solução.** Extração de relatórios SSRS e consolidação de dados de lotes em Excel.
+## Como Funciona
 
-**Resultado observado.** **~10–15 segundos → ~2 segundos por lote**, com processos de até aproximadamente **1 hora** reduzidos para **menos de 10 minutos** conforme volume e condições de uso.01
+1. Lê a lista ou planilha de lotes informada na interface `Tkinter`.
+2. Abre múltiplas instâncias/abas em paralelo no **Microsoft Edge** via Selenium para consultar e extrair tabelas do servidor SSRS.
+3. Opcionalmente, consulta estoque na transação **SAP MB52** via SAP GUI Scripting.
+4. Trata os dados com `pandas` e exporta planilhas formatadas com alertas via `openpyxl` / `xlwings`.
 
-## ⚙️ Como funciona
+---
 
-- Automação da navegação e extração de tabelas em **relatórios SSRS**, com **Selenium/Edge**.
-- Consultas paralelas em navegadores e abas, configuradas pela interface.
-- Integração **opcional** com SAP GUI Scripting para complementar informações de estoque (MB52).
-- Tratamento de dados via **pandas** e exportação de planilhas formatadas com **openpyxl**.
-- Acompanhamento do processamento pela interface Tkinter.
+## Pré-requisitos
 
-```text
-Entradas → Extração e validação → Processamento → Excel/relatório → Conferência
-```
+- **Windows** com **Python 3** e `pip`.
+- **Microsoft Edge** com WebDriver compatível e acesso autorizado ao servidor SSRS (`reports.example.com` no código é ilustrativo).
+- **Microsoft Excel desktop** para os fluxos que utilizam `xlwings`/COM.
+- *(Opcional)* **SAP GUI for Windows** com scripting habilitado para enriquecimento via `MB52`.
+- **Dependências Python** ([`requirements.txt`](./requirements.txt)): `selenium>=4.0`, `pandas>=1.5`, `openpyxl>=3.0`, `xlwings>=0.27`, `pywin32>=300`.
 
-## 🧩 Pré-requisitos
+---
 
-- **Windows** com Python 3 e `pip`.
-- **Microsoft Edge** e WebDriver compatível.
-- Acesso autorizado ao **servidor de relatórios SSRS**; o domínio `reports.example.com` é ilustrativo.
-- Planilha ou lista de lotes com as colunas/formato esperados.
-- Para a integração **opcional** com SAP: **SAP GUI for Windows**, scripting habilitado e acesso autorizado.
-- **Microsoft Excel desktop** para os fluxos que usam xlwings/COM.
+## Instalação e Execução
 
-**Observação:** a versão pública foi adaptada para fins de portfólio. Ela **não é uma aplicação de demonstração independente dos sistemas corporativos**. Requer configurações próprias e não foi validada aqui em ambiente SAP/SSRS real.
-
-## 🚀 Instalação
-
-Dentro da pasta deste módulo, em um terminal do Windows:
+No terminal do Windows, dentro da pasta `Lot Miner`:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\activate
 python -m pip install -r requirements.txt
+python lot_miner.py
 ```
 
-> O módulo **Tkinter** costuma acompanhar a instalação padrão do Python para Windows. Os componentes externos (SAP GUI, Excel e Edge, quando aplicáveis) são instalados separadamente e não pelo `pip`.
+### Fluxo de Uso
+1. Informe a planilha/lista de lotes e os parâmetros de consulta.
+2. Ajuste o grau de paralelismo e habilite a etapa SAP (`MB52`) se necessário.
+3. Execute a extração e acompanhe o progresso por lote.
+4. Revise os relatórios Excel e alertas gerados.
 
-## ▶️ Execução
+---
 
-```powershell
-python "lot_miner.py"
-```
+## Arquivos do Módulo
 
-- Informe a lista/planilha de lotes e as configurações de consulta.
-- Configure o paralelismo e, se aplicável, a etapa opcional SAP.
-- Execute as consultas e acompanhe os lotes processados.
-- Revise os relatórios Excel e os alertas gerados.
+- [`lot_miner.py`](./lot_miner.py) — aplicação principal.
+- [`requirements.txt`](./requirements.txt) — dependências Python.
+- [`LICENSE`](./LICENSE) — licença do módulo.
 
-## 🧰 Tecnologias e código
+---
 
-O ponto de entrada está em [`lot_miner.py`](./lot_miner.py); as dependências Python declaradas estão em [`requirements.txt`](./requirements.txt).
+## Contexto e Limitações
 
-## 🔒 Contexto e limitações
-
-Projeto originado de uma necessidade operacional real durante minha atuação na Suzano (2025–2026). Valores, conexões, endereços e dados específicos foram substituídos ou omitidos na publicação. **A anonimização não substitui avaliação de direitos de uso, confidencialidade ou autorização da organização.**
-
-Resultados de desempenho são históricos e aproximados; podem variar conforme volumes, rede, permissões e condições do ambiente. Este README descreve o fluxo, mas não constitui garantia de execução em infraestrutura não configurada.
+- Versão pública adaptada para portfólio: URLs internas, credenciais e dados corporativos foram omitidos ou substituídos.
+- Requer acesso ao servidor SSRS (e SAP GUI, se a etapa opcional for ativada); não constitui demonstração independente.
+- Métricas de desempenho são históricas e aproximadas, variando conforme número de lotes e latência de rede.

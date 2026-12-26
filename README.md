@@ -1,38 +1,54 @@
-# Flow · Python Automation Process
+<p align="center">
+  <img src="assets/hero-flow.svg" alt="FLOW — Suíte Animada de Automação Operacional em Python" width="100%" />
+</p>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![SAP](https://img.shields.io/badge/SAP_GUI-0FA6D4?style=flat-square&logo=sap&logoColor=white) ![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white) ![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
+<p align="center">
+  <a href="#módulos">Módulos</a> ·
+  <a href="#tecnologias">Tecnologias</a> ·
+  <a href="#execução">Execução</a> ·
+  <a href="#limitações">Limitações</a>
+</p>
 
-**Seis automações em Python** desenvolvidas durante minha experiência na **Suzano (2025–2026)**, focadas em reduzir tarefas manuais, integrar sistemas e facilitar a análise de dados operacionais.
+---
 
-## 📂 Projetos
+## Módulos
 
-| Módulo | Aplicação | Resultado observado |
-|---|---|---|
-| [PGR Orchestrator](./PGR%20Orchestrator/) | Lançamento de indicadores web | ~2min30 → ~15s |
-| [SAP Bridge](./SAP%20Bridge/) | Extração e consolidação SAP | ~1h30 → menos de 15min |
-| [Lot Miner](./Lot%20Miner/) | Análise de lotes via SSRS | até ~1h → menos de 10min |
-| [Prod Forge](./Prod%20Forge/) | Atualização de controles Excel | ~10min → ~2min |
-| [VISCONF Engine](./Visconf/) | Planejamento de insumos e BOM | ~40min → ~2min |
-| [Techlyst](./Techlyst/) | Extração de listas técnicas SAP | 180+ materiais em ~1h |
+<p align="center">
+  <img src="assets/pipeline-flow.svg" alt="Mapa Animado dos 6 módulos da suíte FLOW" width="100%" />
+</p>
 
-*Resultados aproximados dos processos originais. Cada módulo possui README com funcionamento, requisitos e execução.*
+| Módulo | Integrações | Resultado Observado *(aprox.)* | Docs |
+| :--- | :--- | :--- | :---: |
+| **VISCONF Engine** | SAP GUI · `openpyxl` · `xlwings` | `~40 min → ~2 min` *(~95%)* | [README](./Visconf/README.md) |
+| **SAP Bridge** | SAP GUI (1–4 sessões) · `pandas` · COM | `~1h30 → <15 min` *(>83%)* | [README](./SAP%20Bridge/README.md) |
+| **Lot Miner** | Selenium/Edge (SSRS) · SAP MB52 | `~10–15s → ~2s/lote` *(~1h → <10m)* | [README](./Lot%20Miner/README.md) |
+| **PGR Orchestrator** | Excel COM (`xlwings`) · Selenium/Edge | `~2m30 → ~15s` *(~90%)* | [README](./PGR%20Orchestrator/README.md) |
+| **Prod Forge** | SAP GUI (`MB51`/`COR3`/`MM03`) · COM | `~10 min → ~2 min` *(~80%)* | [README](./Prod%20Forge/README.md) |
+| **Techlyst** | SAP GUI (`C203`/`MM03`, 4x) · `pandas` | `180+ materiais / ~1h` | [README](./Techlyst/README.md) |
 
-## 🛠️ Tecnologias
+---
 
-**Python**, Selenium, SAP GUI Scripting, `pywin32`/COM, pandas, openpyxl, xlwings, Tkinter e processamento paralelo.
+## Tecnologias
 
-## ▶️ Pré-requisitos
+`Python 3` · `SAP GUI Scripting` · `pywin32 (COM)` · `Selenium / Edge` · `pandas` · `openpyxl` · `xlwings` · `Tkinter` · `tkcalendar`
 
-**Windows e Python 3**. Conforme o módulo, também são necessários **Excel desktop**, **SAP GUI com scripting habilitado**, **Microsoft Edge**, acesso ao SSRS/portal e arquivos de entrada compatíveis.
+---
 
-Na pasta do módulo escolhido:
+## Execução
+
+**Pré-requisitos:** Windows, Python 3 e, conforme o módulo, SAP GUI (scripting ativo), Excel desktop e Microsoft Edge.
 
 ```powershell
+git clone https://github.com/SirGusttavo/python_automation_process.git
+cd python_automation_process\Visconf
 py -m venv .venv
 .\.venv\Scripts\activate
 python -m pip install -r requirements.txt
+python visconf.py
 ```
 
-A execução é feita pelo script `.py` indicado no README de cada módulo.
+---
 
-> **Portfólio:** código e configurações adaptados, sem os acessos e dados corporativos originais. Não é uma demonstração independente do ambiente SAP/SSRS. A publicação deve respeitar confidencialidade e direitos de uso do código.
+## Limitações
+
+Versão pública de portfólio: conexões, URLs e dados corporativos foram omitidos/substituídos. Os módulos dependem do ambiente corporativo (SAP/SSRS/Portal/Excel) para execução real e cada pasta possui sua `LICENSE` e `requirements.txt`.

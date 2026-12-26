@@ -1,42 +1,38 @@
-# VISCONF Engine
+<p align="center">
+  <img src="../assets/mod-visconf.svg" alt="VISCONF Engine — Fluxo de explosão de BOM e planejamento de insumos" width="100%" />
+</p>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![SAP GUI](https://img.shields.io/badge/SAP_GUI-0FA6D4?style=flat-square&logo=sap&logoColor=white) ![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white) ![BOM](https://img.shields.io/badge/BOM-6B8E23?style=flat-square)
+[← Voltar à suíte FLOW](../README.md)
 
-> Planejamento de insumos e apoio ao cálculo de necessidades para produção.
+---
 
-[← Voltar ao portfólio Flow](../README.md)
+## Visão Geral
 
-## 📌 Visão geral
+- **Desafio:** Conferir produção, estoques e listas técnicas (BOM) para calcular necessidades de insumos e organizar reservas exigia cruzamentos repetitivos entre planilhas e consultas SAP.
+- **Solução:** Aplicação desktop em Python com interface `Tkinter` que lê e cruza dados SAP/Excel, executa a explosão de listas técnicas (BOM), calcula necessidades de materiais e pallets e gera relatórios formatados.
+- **Resultado observado:** **`~40 minutos → ~2 minutos`** no processo original *(redução aproximada de 95%)*.
 
-**Desafio.** Conferir produção, estoques e listas técnicas para calcular necessidades de insumos e organizar reservas exigia cruzamentos repetidos entre diferentes fontes.
+---
 
-**Solução.** Ferramenta em Python para leitura e comparação de dados SAP/Excel, explosão de listas técnicas (BOM), cálculo de necessidades de materiais e pallets e geração de relatórios.
+## Como Funciona
 
-**Resultado observado.** **~40 minutos → ~2 minutos** na execução do processo original (redução aproximada de 95%).
+1. Lê e cruza planilhas de planejamento, produção e estoque.
+2. Consulta dados no SAP via **SAP GUI Scripting** (`pywin32` / COM).
+3. Realiza **explosão de BOM** e cálculo de necessidades de insumos e pallets com `pandas`.
+4. Gera e formata os relatórios finais em Excel com `openpyxl` e `xlwings`, mantendo a interface responsiva com processamento em segundo plano.
 
-## ⚙️ Como funciona
+---
 
-- Lê e cruza dados de planejamento, produção e estoque.
-- Consulta informações SAP usando **SAP GUI Scripting**.
-- Realiza **explosão de BOM** e cálculo de necessidades de insumos/pallets.
-- Estrutura saídas em Excel com **openpyxl** e **xlwings**.
-- Apresenta interface Tkinter e processamento em segundo plano.
+## Pré-requisitos
 
-```text
-Planilhas e SAP → Validação → Explosão de BOM → Cálculo de necessidades → Relatórios Excel
-```
-
-## 🧩 Pré-requisitos
-
-- **Windows**, Python 3 e `pip`.
+- **Windows** com **Python 3** e `pip`.
 - **Microsoft Excel desktop** e arquivos-base no layout esperado.
-- **SAP GUI for Windows** com scripting habilitado e acesso às transações necessárias.
-- Conexão SAP configurada e permissões de leitura/escrita adequadas. Identificadores como `SAP_CONNECTION_NAME` são placeholders.
-- Planos de produção, listas técnicas e fontes de estoque compatíveis com a aplicação; dados corporativos reais não acompanham a versão pública.
+- **SAP GUI for Windows** com scripting habilitado e acesso às transações necessárias (`SAP_CONNECTION_NAME` no código é um placeholder).
+- **Dependências Python** ([`requirements.txt`](./requirements.txt)): `xlwings>=0.27`, `openpyxl>=3.0`, `pywin32>=300`, `pandas>=1.5` *(Tkinter acompanha o Python padrão no Windows)*.
 
-> **Limitação:** a versão pública foi adaptada para portfólio; não constitui ambiente de demonstração independente do SAP e dos arquivos originais. A execução em ambiente real não foi validada nesta revisão de documentação.
+---
 
-## 🚀 Instalação
+## Instalação e Execução
 
 No terminal do Windows, dentro da pasta `Visconf`:
 
@@ -44,28 +40,27 @@ No terminal do Windows, dentro da pasta `Visconf`:
 py -m venv .venv
 .\.venv\Scripts\activate
 python -m pip install -r requirements.txt
+python visconf.py
 ```
 
-O Tkinter costuma fazer parte da instalação padrão do Python no Windows. Excel e SAP GUI precisam ser instalados separadamente.
-
-## ▶️ Execução
-
-```powershell
-python "visconf.py"
-```
-
-1. Selecione as planilhas e demais entradas necessárias.
-2. Configure período e parâmetros disponibilizados na interface.
+### Fluxo de Uso
+1. Selecione as planilhas e demais entradas necessárias na interface.
+2. Configure período e parâmetros disponíveis.
 3. Execute a coleta e o cálculo de necessidades.
-4. Revise os relatórios gerados antes de qualquer decisão operacional.
+4. Revise os relatórios Excel gerados antes de qualquer decisão operacional.
 
-## 🧰 Arquivos
+---
+
+## Arquivos do Módulo
 
 - [`visconf.py`](./visconf.py) — aplicação principal.
-- [`requirements.txt`](./requirements.txt) — bibliotecas Python usadas pelo projeto.
+- [`requirements.txt`](./requirements.txt) — dependências Python.
+- [`LICENSE`](./LICENSE) — licença do módulo.
 
-## 🔒 Contexto e limitações
+---
 
-O projeto foi desenvolvido a partir de necessidades operacionais reais, em colaboração com profissionais de Controle de Produção. Dados, endereços internos e identificadores foram substituídos ou omitidos.
+## Contexto e Limitações
 
-A anonimização do conteúdo **não equivale à autorização de publicação** nem substitui a revisão de propriedade intelectual e confidencialidade. Os resultados são históricos e aproximados; dependem das condições e do volume de operação.
+- Versão pública adaptada para portfólio: dados corporativos, endereços internos e identificadores foram substituídos ou omitidos.
+- Depende do ambiente SAP GUI e das planilhas no layout original; não opera como demonstração independente.
+- Os resultados são históricos e aproximados, variando conforme volume de dados e condições de rede/ambiente.

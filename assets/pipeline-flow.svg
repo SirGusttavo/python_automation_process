@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-label="Mapa Animado dos 6 módulos da suíte FLOW">
+  <rect width="960" height="240" rx="12" fill="#0F1418" stroke="#263138" stroke-width="1.5"/>
+  <text x="24" y="28" fill="#34D399" font-family="Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="1.2">MAPA DA SUÍTE · RESULTADOS OBSERVADOS NOS PROCESSOS ORIGINAIS (APROXIMADOS)</text>
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    
+    <g transform="translate(24, 44)">
+      <rect width="296" height="82" rx="8" fill="#151C21" stroke="#2A363E"/>
+      <rect width="4" height="82" rx="2" fill="#10B981"/>
+      <circle cx="280" cy="18" r="3.2" fill="#10B981">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" begin="0.00s" repeatCount="indefinite"/>
+      </circle>
+      <text x="16" y="23" fill="#F8FAFC" font-size="14" font-weight="700">VISCONF Engine</text>
+      <text x="16" y="40" fill="#9CA3AF" font-size="11.5">Explosão de BOM e insumos</text>
+      <text x="16" y="59" fill="#10B981" font-family="Consolas, monospace" font-size="11.5" font-weight="700">~40 min → ~2 min (~95%)</text>
+      <rect x="16" y="68" width="264" height="4" rx="2" fill="#0D1216"/>
+      <rect x="16" y="68" width="252" height="4" rx="2" fill="#10B981" opacity="0.85">
+        <animate attributeName="width" values="24;252;252" dur="3.6s" begin="0.00s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <g transform="translate(332, 44)">
+      <rect width="296" height="82" rx="8" fill="#151C21" stroke="#2A363E"/>
+      <rect width="4" height="82" rx="2" fill="#10B981"/>
+      <circle cx="280" cy="18" r="3.2" fill="#10B981">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" begin="0.25s" repeatCount="indefinite"/>
+      </circle>
+      <text x="16" y="23" fill="#F8FAFC" font-size="14" font-weight="700">SAP Bridge</text>
+      <text x="16" y="40" fill="#9CA3AF" font-size="11.5">Coleta paralela (1–4 sessões)</text>
+      <text x="16" y="59" fill="#10B981" font-family="Consolas, monospace" font-size="11.5" font-weight="700">~1h30 → &lt;15 min (&gt;83%)</text>
+      <rect x="16" y="68" width="264" height="4" rx="2" fill="#0D1216"/>
+      <rect x="16" y="68" width="224" height="4" rx="2" fill="#10B981" opacity="0.85">
+        <animate attributeName="width" values="24;224;224" dur="3.6s" begin="0.25s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <g transform="translate(640, 44)">
+      <rect width="296" height="82" rx="8" fill="#151C21" stroke="#2A363E"/>
+      <rect width="4" height="82" rx="2" fill="#F59E0B"/>
+      <circle cx="280" cy="18" r="3.2" fill="#F59E0B">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" begin="0.50s" repeatCount="indefinite"/>
+      </circle>
+      <text x="16" y="23" fill="#F8FAFC" font-size="14" font-weight="700">Lot Miner</text>
+      <text x="16" y="40" fill="#9CA3AF" font-size="11.5">Extração SSRS + MB52 opcional</text>
+      <text x="16" y="59" fill="#F59E0B" font-family="Consolas, monospace" font-size="11.5" font-weight="700">~10–15s → ~2s/lote (~1h → &lt;10m)</text>
+      <rect x="16" y="68" width="264" height="4" rx="2" fill="#0D1216"/>
+      <rect x="16" y="68" width="220" height="4" rx="2" fill="#F59E0B" opacity="0.85">
+        <animate attributeName="width" values="24;220;220" dur="3.6s" begin="0.50s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <g transform="translate(24, 138)">
+      <rect width="296" height="82" rx="8" fill="#151C21" stroke="#2A363E"/>
+      <rect width="4" height="82" rx="2" fill="#F59E0B"/>
+      <circle cx="280" cy="18" r="3.2" fill="#F59E0B">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" begin="0.75s" repeatCount="indefinite"/>
+      </circle>
+      <text x="16" y="23" fill="#F8FAFC" font-size="14" font-weight="700">PGR Orchestrator</text>
+      <text x="16" y="40" fill="#9CA3AF" font-size="11.5">Lançamento em portal web</text>
+      <text x="16" y="59" fill="#F59E0B" font-family="Consolas, monospace" font-size="11.5" font-weight="700">~2m30 → ~15s (~90%)</text>
+      <rect x="16" y="68" width="264" height="4" rx="2" fill="#0D1216"/>
+      <rect x="16" y="68" width="240" height="4" rx="2" fill="#F59E0B" opacity="0.85">
+        <animate attributeName="width" values="24;240;240" dur="3.6s" begin="0.75s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <g transform="translate(332, 138)">
+      <rect width="296" height="82" rx="8" fill="#151C21" stroke="#2A363E"/>
+      <rect width="4" height="82" rx="2" fill="#10B981"/>
+      <circle cx="280" cy="18" r="3.2" fill="#10B981">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" begin="1.00s" repeatCount="indefinite"/>
+      </circle>
+      <text x="16" y="23" fill="#F8FAFC" font-size="14" font-weight="700">Prod Forge</text>
+      <text x="16" y="40" fill="#9CA3AF" font-size="11.5">Controles SAP + Excel COM</text>
+      <text x="16" y="59" fill="#10B981" font-family="Consolas, monospace" font-size="11.5" font-weight="700">~10 min → ~2 min (~80%)</text>
+      <rect x="16" y="68" width="264" height="4" rx="2" fill="#0D1216"/>
+      <rect x="16" y="68" width="214" height="4" rx="2" fill="#10B981" opacity="0.85">
+        <animate attributeName="width" values="24;214;214" dur="3.6s" begin="1.00s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <g transform="translate(640, 138)">
+      <rect width="296" height="82" rx="8" fill="#151C21" stroke="#2A363E"/>
+      <rect width="4" height="82" rx="2" fill="#10B981"/>
+      <circle cx="280" cy="18" r="3.2" fill="#10B981">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" begin="1.25s" repeatCount="indefinite"/>
+      </circle>
+      <text x="16" y="23" fill="#F8FAFC" font-size="14" font-weight="700">Techlyst</text>
+      <text x="16" y="40" fill="#9CA3AF" font-size="11.5">BOMs SAP (C203/MM03 · 4x)</text>
+      <text x="16" y="59" fill="#10B981" font-family="Consolas, monospace" font-size="11.5" font-weight="700">180+ materiais / ~1h</text>
+      <rect x="16" y="68" width="264" height="4" rx="2" fill="#0D1216"/>
+      <rect x="16" y="68" width="236" height="4" rx="2" fill="#10B981" opacity="0.85">
+        <animate attributeName="width" values="24;236;236" dur="3.6s" begin="1.25s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+  </g>
+</svg>

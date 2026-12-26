@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" role="img" aria-label="FLOW — Suíte Animada de Automação Operacional em Python">
+  <defs>
+    <linearGradient id="fl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C1114"/>
+      <stop offset="100%" stop-color="#151D22"/>
+    </linearGradient>
+    <pattern id="fl-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#232E35" stroke-width="0.7" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="250" rx="14" fill="url(#fl-bg)"/>
+  <rect width="960" height="250" rx="14" fill="url(#fl-grid)"/>
+  <rect x="0.75" y="0.75" width="958.5" height="248.5" rx="13.5" fill="none" stroke="#2A363E" stroke-width="1.5"/>
+  <rect x="0" y="0" width="6" height="250" rx="3" fill="#10B981"/>
+
+  <g transform="translate(38, 34)">
+    <rect x="0" y="0" width="320" height="24" rx="4" fill="#122620" stroke="#10B981" stroke-width="1"/>
+    <circle cx="13" cy="12" r="4" fill="#34D399">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="25" y="16" fill="#6EE7B7" font-family="Consolas, monospace" font-size="10.8" font-weight="700" letter-spacing="1.2">INDUSTRIAL AUTOMATION · PROCESS SUITE</text>
+
+    <text x="0" y="76" fill="#F8FAFC" font-family="'Segoe UI', Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-0.8">FLOW<tspan fill="#10B981">.</tspan></text>
+    <text x="0" y="106" fill="#D1D5DB" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5">Suíte de 6 automações em Python para processos operacionais.</text>
+    <text x="0" y="128" fill="#9CA3AF" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2">SAP GUI, relatórios SSRS, portais web e consolidação em Excel.</text>
+
+    <g transform="translate(0, 152)" font-family="Consolas, monospace" font-size="11">
+      <rect x="0" y="0" width="108" height="26" rx="5" fill="#132A23" stroke="#10B981"/>
+      <text x="54" y="17" text-anchor="middle" fill="#6EE7B7" font-weight="700">6 MÓDULOS</text>
+
+      <rect x="118" y="0" width="144" height="26" rx="5" fill="#2A2010" stroke="#F59E0B"/>
+      <text x="190" y="17" text-anchor="middle" fill="#FCD34D" font-weight="700">SAP · SSRS · WEB</text>
+
+      <rect x="272" y="0" width="144" height="26" rx="5" fill="#1B2329" stroke="#374151"/>
+      <text x="344" y="17" text-anchor="middle" fill="#D1D5DB">PYTHON · WINDOWS</text>
+    </g>
+  </g>
+
+  <!-- Right Animated Industrial Pipeline + Interlocking Gears -->
+  <g transform="translate(596, 26)" font-family="Consolas, monospace">
+    <rect x="0" y="0" width="332" height="198" rx="10" fill="#0A0E11" stroke="#263138" stroke-width="1.2"/>
+    <text x="16" y="24" fill="#F59E0B" font-size="10.5" font-weight="700">TELEMETRIA · PIPELINE ATIVO</text>
+
+    <!-- Interlocking Animated Gears (top right corner of panel) -->
+    <g transform="translate(274, 34)">
+      <path d="M 26.0,0.0 L 19.0,6.2 L 21.0,15.3 L 11.8,16.2 L 8.0,24.7 L 0.0,20.0 L -8.0,24.7 L -11.8,16.2 L -21.0,15.3 L -19.0,6.2 L -26.0,0.0 L -19.0,-6.2 L -21.0,-15.3 L -11.8,-16.2 L -8.0,-24.7 L -0.0,-20.0 L 8.0,-24.7 L 11.8,-16.2 L 21.0,-15.3 L 19.0,-6.2 Z" fill="none" stroke="#10B981" stroke-width="1.4" opacity="0.45">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="0" cy="0" r="8" fill="#0A0E11" stroke="#10B981" stroke-width="1.2" opacity="0.6"/>
+    </g>
+    <g transform="translate(306, 54)">
+      <path d="M 17.0,0.0 L 11.5,4.8 L 12.0,12.0 L 4.8,11.5 L 0.0,17.0 L -4.8,11.5 L -12.0,12.0 L -11.5,4.8 L -17.0,0.0 L -11.5,-4.8 L -12.0,-12.0 L -4.8,-11.5 L -0.0,-17.0 L 4.8,-11.5 L 12.0,-12.0 L 11.5,-4.8 Z" fill="none" stroke="#F59E0B" stroke-width="1.3" opacity="0.55">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="6.8s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="0" cy="0" r="5" fill="#0A0E11" stroke="#F59E0B" stroke-width="1.1" opacity="0.7"/>
+    </g>
+
+    <!-- Inputs -->
+    <g font-size="10" fill="#D1D5DB">
+      <rect x="16" y="44" width="88" height="28" rx="5" fill="#162026" stroke="#374151"/>
+      <text x="60" y="62" text-anchor="middle">SAP GUI</text>
+      <rect x="16" y="86" width="88" height="28" rx="5" fill="#162026" stroke="#374151"/>
+      <text x="60" y="104" text-anchor="middle">SSRS / WEB</text>
+      <rect x="16" y="128" width="88" height="28" rx="5" fill="#162026" stroke="#374151"/>
+      <text x="60" y="146" text-anchor="middle">EXCEL COM</text>
+    </g>
+
+    <!-- Flow Tracks -->
+    <g stroke="#1E3A32" stroke-width="1.8" fill="none">
+      <path d="M 104 58 L 138 100"/>
+      <path d="M 104 100 L 138 100"/>
+      <path d="M 104 142 L 138 100"/>
+      <path d="M 214 100 L 244 100" stroke="#784C12"/>
+    </g>
+
+    <!-- Animated Data Packets -->
+    <circle r="3.2" fill="#34D399">
+      <animateMotion dur="2.0s" repeatCount="indefinite" path="M 104 58 L 138 100"/>
+    </circle>
+    <circle r="3.2" fill="#34D399">
+      <animateMotion dur="2.0s" begin="0.65s" repeatCount="indefinite" path="M 104 100 L 138 100"/>
+    </circle>
+    <circle r="3.2" fill="#34D399">
+      <animateMotion dur="2.0s" begin="1.3s" repeatCount="indefinite" path="M 104 142 L 138 100"/>
+    </circle>
+    <circle r="3.4" fill="#FBBF24">
+      <animateMotion dur="1.6s" begin="0.3s" repeatCount="indefinite" path="M 214 100 L 244 100"/>
+    </circle>
+
+    <!-- Center Engine -->
+    <rect x="138" y="66" width="76" height="68" rx="8" fill="#102921" stroke="#10B981" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="1;0.45;1" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="176" y="96" text-anchor="middle" fill="#ECFDF5" font-size="12" font-weight="700">FLOW</text>
+    <text x="176" y="112" text-anchor="middle" fill="#34D399" font-size="9.5">PYTHON</text>
+
+    <!-- Output -->
+    <rect x="244" y="66" width="72" height="68" rx="8" fill="#231B0E" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="280" y="94" text-anchor="middle" fill="#FEF3C7" font-size="10.5" font-weight="700">SAÍDA</text>
+    <text x="280" y="109" text-anchor="middle" fill="#FCD34D" font-size="9">XLSX /</text>
+    <text x="280" y="121" text-anchor="middle" fill="#FCD34D" font-size="9">PORTAL</text>
+
+    <!-- Animated Throughput Rail at Bottom -->
+    <rect x="16" y="172" width="300" height="6" rx="3" fill="#162026"/>
+    <rect x="16" y="172" width="84" height="6" rx="3" fill="#10B981" opacity="0.85">
+      <animate attributeName="x" values="16;232;16" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
